@@ -3,6 +3,7 @@ from scipy.stats import norm
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
+import yfinance as yf
 
 price_source = st.radio(
     label = "Price Input Method",
@@ -10,7 +11,6 @@ price_source = st.radio(
     index = 0
 )
 if price_source == "Ticker Symbol":
-    import yfinance as yf
     ticker = st.text_input("Ticker Symbol:", value="AAPL")
     S = yf.Ticker(ticker).history(period="1d")["Close"].iloc[-1] if ticker else 0
 elif price_source == "Enter Manually":
@@ -19,7 +19,7 @@ option_type = st.selectbox("Option Type", ["c", "p"], format_func=lambda x: "Cal
 
 K = st.number_input("Strike Price (K):")
 T = st.number_input("Time to Expiration (Years)")
-r = st.number_input("Risk-free interest rate (%)")
+r = st.number_input("Risk-free interest rate (%)")/100
 sigma = st.number_input("Implied volatility")
 
 # black-scholes pricing function
